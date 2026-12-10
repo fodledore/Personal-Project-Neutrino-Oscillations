@@ -4,12 +4,16 @@ from pypdf import PdfReader
 
 def read_pdf(file_path: str | Path) -> str:
     """
-    Extract text from an entire PDF document.
+    Extract text from an entire PDF document. Returns the extracted text as one string. 
     """
-    ...
-    reader  = PdfReader(file_path)
-    page = reader.pages[0]
-    return page.extract_text()
+    reader = PdfReader(file_path)
+    pages = []
+
+    for i, page in enumerate(reader.pages):
+        text = page.extract_text(extraction_mode="layout")
+        pages.append(f"\n--- Page {i + 1} ---\n{text}")
+    print(type("\n".join(pages)))
+    return "\n".join(pages)
 
 def read_pdf_layout(file_path):
     """
@@ -31,9 +35,3 @@ def read_pdf_page(
     reader  = PdfReader(file_path)
     page = reader.pages[page_number]
     return page.extract_text()
-
-print(read_pdf_page("data/raw/nufit61.pdf"))
-
-
-
-
