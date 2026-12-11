@@ -8,11 +8,10 @@ def read_pdf(file_path: str | Path) -> str:
     """
     reader = PdfReader(file_path)
     pages = []
-
+    pages.append("file path is:" + file_path)
     for i, page in enumerate(reader.pages):
         text = page.extract_text(extraction_mode="layout")
         pages.append(f"\n--- Page {i + 1} ---\n{text}")
-    print(type("\n".join(pages)))
     return "\n".join(pages)
 
 def read_pdf_layout(file_path):
