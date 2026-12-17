@@ -1,0 +1,10 @@
+{
+    "theta12_deg": 33.68,
+    "theta13_deg": 8.56,
+    "theta23_deg": 43.3,
+    "delta_m21_sq_ev2": 7.490000000000016,
+    "delta_m31_sq_ev2": 0.002513,
+    "delta_cp_deg": 195.0,
+    "mass_ordering": "normal",
+    "source": "../../data/raw/neutrino_test.pdf"
+}
