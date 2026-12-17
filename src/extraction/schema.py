@@ -12,7 +12,7 @@ class NeutrinoParameters(BaseModel):
     delta_m21_sq_ev2: float = Field(description="Mass-squared difference m2^2 - m1^2 given in eV^2", ge=0)
     delta_m31_sq_ev2: float = Field(description="Mass-squared difference m3^2 - m1^2 given in eV^2", ge=0)
     delta_cp_deg: float = Field(description="delta_CP phase given in degrees", ge = 0, le = 360)
-    mass_ordering: Literal["normal", "Normal", "inverted", "Inverted"] = Field(description="Mass-ordering.")
+    mass_ordering: Literal["normal", "inverted"]  = Field(description="Mass-ordering.")
     source:str = Field(description="File path for the extracted pdf")
 
 class MixingAngles(BaseModel):

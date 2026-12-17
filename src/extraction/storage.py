@@ -1,5 +1,5 @@
 from pathlib import Path
-from .schema import NeutrinoParameters
+from schema import NeutrinoParameters
 
 
 def save_parameters(
