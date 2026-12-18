@@ -1,5 +1,10 @@
 from pathlib import Path
 from pypdf import PdfReader
+import sys
+import pdfplumber
+
+print(sys.executable)
+
 
 
 def read_pdf(file_path: str | Path) -> str:
@@ -34,3 +39,11 @@ def read_pdf_page(
     reader  = PdfReader(file_path)
     page = reader.pages[page_number]
     return page.extract_text()
+
+def read_pdf_table(file_path :str):
+    """
+    Extract tables using pdf_plumber
+    """
+    with pdfplumber.open(file_path) as pdf:
+        for page in pdf:
+            page.extrac
